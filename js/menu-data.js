@@ -1,6 +1,6 @@
 /* Luce & Tavola: sample menu (demo content for a portfolio concept).
    Every dish on the page is rendered from this list. To change the menu, edit, add or remove entries here.
-   image: base path in /images without size suffix (the page adds -800.webp / -1600.webp), or null for a text-only card.
+   image: base path in /images without size suffix (the page adds -800.webp / -1600.webp), or null for an elegant text-only card.
    tags: "vegetarian" is shown as a small label. Prices are illustrative, in US dollars. */
 window.LT_MENU = {
   categories: [
@@ -27,7 +27,7 @@ window.LT_MENU = {
     { id: "bruschetta", category: "antipasti", name: "Bruschetta al Pomodoro",
       description: "Grilled country bread, marinated tomatoes, garlic and basil.",
       details: "Thick slices of grilled bread rubbed with garlic and piled with marinated summer tomatoes, basil and sea salt.",
-      pairing: "A Spritz before dinner.", price: 12, tags: ["vegetarian"], image: null },
+      pairing: "A Spritz before dinner.", price: 12, tags: ["vegetarian"], image: "images/menu-bruschetta" },
 
     /* Handmade pasta */
     { id: "spaghetti-limone", category: "pasta", name: "Spaghetti al Limone",
@@ -49,7 +49,7 @@ window.LT_MENU = {
     { id: "tagliatelle-ragu", category: "pasta", name: "Tagliatelle al Ragù",
       description: "Egg tagliatelle with a slow-cooked beef and pork ragù.",
       details: "Wide ribbons of egg pasta with a ragù cooked low and slow for hours, finished with Parmigiano. The dish this menu is built around.",
-      pairing: "A Sangiovese from Romagna.", price: 28, tags: [], image: null },
+      pairing: "A Sangiovese from Romagna.", price: 28, tags: [], image: "images/menu-tagliatelle" },
 
     /* Main courses */
     { id: "salmone", category: "mains", name: "Salmone alle Erbe",
@@ -61,13 +61,13 @@ window.LT_MENU = {
       details: "Mediterranean sea bass roasted with lemon and capers, plated with seasonal vegetables and a spoonful of salsa verde.",
       pairing: "A Gavi di Gavi.", price: 38, tags: [], image: "images/menu-branzino" },
     { id: "pollo-diavola", category: "mains", name: "Pollo alla Diavola",
-      description: "Half chicken, chili and rosemary, roasted potatoes.",
-      details: "A half chicken marinated in chili, garlic and rosemary, roasted until crisp and served with golden potatoes.",
-      pairing: "A Montepulciano d'Abruzzo.", price: 32, tags: [], image: null },
+      description: "Roasted chicken with chili, citrus and parsley.",
+      details: "Chicken marinated in chili, garlic and citrus, roasted until the skin is crisp and charred at the edges, finished with parsley and fresh chili.",
+      pairing: "A Montepulciano d'Abruzzo.", price: 32, tags: [], image: "images/menu-pollo" },
     { id: "melanzane", category: "mains", name: "Melanzane alla Parmigiana",
       description: "Layered eggplant, tomato, mozzarella and basil.",
       details: "Thin slices of fried eggplant layered with tomato sauce, mozzarella and basil, baked until bubbling.",
-      pairing: "A Nero d'Avola.", price: 26, tags: ["vegetarian"], image: null },
+      pairing: "A Nero d'Avola.", price: 26, tags: ["vegetarian"], image: "images/menu-melanzane" },
 
     /* Dolci */
     { id: "tiramisu", category: "dolci", name: "Tiramisù",
@@ -85,7 +85,7 @@ window.LT_MENU = {
     { id: "affogato", category: "dolci", name: "Affogato",
       description: "Vanilla gelato “drowned” in a shot of hot espresso.",
       details: "A scoop of vanilla gelato with a fresh shot of espresso poured over it. Add a splash of amaretto if you like.",
-      pairing: "It is its own pairing.", price: 9, tags: ["vegetarian"], image: null },
+      pairing: "It is its own pairing.", price: 9, tags: ["vegetarian"], image: "images/menu-affogato" },
 
     /* Drinks */
     { id: "spritz", category: "drinks", name: "Spritz",
@@ -107,6 +107,6 @@ window.LT_MENU = {
     { id: "limoncello", category: "drinks", name: "Limoncello",
       description: "Ice-cold lemon liqueur, served after dinner.",
       details: "A small, ice-cold glass of sweet lemon liqueur to close the meal.",
-      pairing: "Panna Cotta ai Lamponi.", price: 10, tags: [], image: null }
+      pairing: "Panna Cotta ai Lamponi.", price: 10, tags: [], image: "images/menu-limoncello" }
   ]
 };
