@@ -187,11 +187,55 @@
         b.addEventListener("click", function () { openDish(d, b); });
         li.appendChild(b); grid.appendChild(li);
       });
+      grid.scrollLeft = 0;
+      buildDots(); updateSlider();
     };
     if (animate && !reduceMotion) {
       grid.classList.add("is-switching");
       setTimeout(function () { draw(); requestAnimationFrame(function () { grid.classList.remove("is-switching"); }); }, 200);
     } else draw();
+  }
+  /* phones: dishes of a course slide sideways */
+  var dishPrev = $("#dish-prev"), dishNext = $("#dish-next"), dishCount = $("#dish-count"), dishDots = $("#dish-dots");
+  var sliderMq = window.matchMedia("(max-width: 759px)");
+  function cards() { return $$(".dish", grid); }
+  function slideIndex() {
+    var c = cards(); if (!c.length) return 0;
+    var step = c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : c[0].offsetWidth;
+    var i = Math.round(grid.scrollLeft / step);
+    if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4) i = c.length - 1;
+    return Math.max(0, Math.min(c.length - 1, i));
+  }
+  function buildDots() {
+    if (!dishDots) return;
+    dishDots.innerHTML = "";
+    cards().forEach(function () { dishDots.appendChild(document.createElement("i")); });
+  }
+  function updateSlider() {
+    if (!dishCount) return;
+    var c = cards(), i = slideIndex();
+    dishCount.textContent = c.length ? (i + 1) + " of " + c.length : "";
+    $$("i", dishDots).forEach(function (d, j) { d.classList.toggle("on", j === i); });
+    dishPrev.disabled = i <= 0;
+    dishNext.disabled = i >= c.length - 1;
+  }
+  function goSlide(delta) {
+    var c = cards(), i = Math.max(0, Math.min(c.length - 1, slideIndex() + delta));
+    if (!c[i]) return;
+    grid.scrollTo({ left: c[i].offsetLeft - c[0].offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+  if (dishPrev) {
+    dishPrev.addEventListener("click", function () { goSlide(-1); });
+    dishNext.addEventListener("click", function () { goSlide(1); });
+    var st = null;
+    grid.addEventListener("scroll", function () { if (st) cancelAnimationFrame(st); st = requestAnimationFrame(updateSlider); }, { passive: true });
+    grid.addEventListener("keydown", function (e) {
+      if (!sliderMq.matches || !e.target.classList.contains("dish-btn")) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var c = cards(), i = c.indexOf(e.target.closest(".dish")) + (e.key === "ArrowRight" ? 1 : -1);
+      if (c[i]) { e.preventDefault(); $(".dish-btn", c[i]).focus(); }
+    });
+    window.addEventListener("resize", updateSlider);
   }
   if (tabsEl) {
     MENU.categories.forEach(function (c, i) {

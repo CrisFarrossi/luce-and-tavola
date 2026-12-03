@@ -110,6 +110,11 @@
       <div class="menu-panel" id="menu-panel" role="tabpanel" tabindex="0" aria-live="polite">
         <p class="menu-cat-note" id="menu-cat-note"></p>
         <ul class="dish-grid" id="dish-grid"></ul>
+        <div class="dish-nav" id="dish-nav">
+          <button type="button" class="dish-arrow" id="dish-prev" aria-controls="dish-grid" aria-label="Previous dish"><span aria-hidden="true">←</span></button>
+          <div class="dish-progress"><span class="dish-dots" id="dish-dots" aria-hidden="true"></span><span class="dish-count" id="dish-count" aria-live="polite"></span></div>
+          <button type="button" class="dish-arrow" id="dish-next" aria-controls="dish-grid" aria-label="Next dish"><span aria-hidden="true">→</span></button>
+        </div>
       </div>
       <noscript><p class="menu-noscript">The interactive menu needs JavaScript. Dishes include antipasti, handmade pasta, main courses, dolci and drinks.</p></noscript>
       <p class="demo-note"><span class="demo-badge">Sample menu</span> Dishes and prices are illustrative content for this portfolio concept.</p>
