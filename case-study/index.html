@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luce &amp; Tavola · Case Study</title>
+<meta name="description" content="Case study: a premium, interactive website for a fictional Italian restaurant in Charleston, SC.">
+<meta name="theme-color" content="#28231F">
+<meta property="og:title" content="Luce &amp; Tavola · Case Study">
+<meta property="og:description" content="A premium, interactive website for a fictional Italian restaurant in Charleston, SC.">
+<meta property="og:image" content="https://crisfarrossi.github.io/luce-and-tavola/case-study/images/thumb.jpg">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="artifact-thumbnail" href="images/thumb.jpg">
+<style>
+/* VOICE: calm studio write-up, facts over hype, in the restaurant's own colours and type.
+   IDEA: a printed tasting menu: courses in order, from the first impression to the reservation.
+   COLOUR and TYPE: espresso #28231F, ivory #F5F0E7, burgundy #702F36, olive #343D2F, antique gold #B39A70;
+   Cormorant Garamond for headlines, Manrope for text (the site's own).
+   LAYOUT: full-bleed espresso cover, narrow text column, wide plates, two-column notes that stack under 760px. */
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Manrope";src:url(../fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--ink:#28231F;--deep:#1E1A17;--panel:#2E2824;--line-d:#3A332D;--paper:#FBF8F2;--gray:#F5F0E7;--line:#DDD3C3;--muted:#5D544B;--blue:#702F36;--blue-text:#8E4F38;--blue-light:#CDB98F;--on-dark:#F5F0E7;--on-dark-muted:#C9BFB0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 "Manrope",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}
+html[lang=en] .pt,html[lang=pt] .en{display:none!important}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,20px)}
+.narrow{max-width:760px}
+/* top bar */
+.bar{position:sticky;top:0;z-index:10;background:rgba(16,20,26,.93);backdrop-filter:blur(8px);color:var(--on-dark)}
+.bar .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;text-decoration:none;margin-right:auto}
+.mark .wm{font-family:"Cormorant",Georgia,serif;font-size:22px;font-weight:600}.mark .wm i{color:var(--blue-light);font-weight:500}
+.mark svg{width:28px;height:28px}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.3);border-radius:99px;padding:3px}
+.lang button{font:700 13px "Manrope",sans-serif;color:var(--on-dark);background:none;border:0;border-radius:99px;padding:7px 12px;min-height:34px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--on-dark);color:var(--ink)}
+.live{font-weight:700;font-size:14px;color:var(--blue-light);text-underline-offset:3px;white-space:nowrap}
+/* cover */
+.cover{background:radial-gradient(circle at 85% 0,#4A2A2C 0,var(--ink) 45%,var(--deep) 100%);color:var(--on-dark);padding:clamp(48px,8vw,104px) 0 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-light);margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.kicker::before,.eyebrow::before{content:"";width:32px;height:2px;background:currentColor;flex:none}
+.cover h1{font-size:clamp(48px,8vw,104px);line-height:.95;letter-spacing:-.02em}
+.cover h1 span{color:var(--blue-light);font-style:italic}
+.lead{font-size:clamp(18px,2vw,21px);line-height:1.55;color:var(--on-dark-muted);max-width:38em;margin-top:22px}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:44px 0 52px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16)}
+.spec dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-light);margin-bottom:6px}
+.spec dd{margin:0;font-size:15px;line-height:1.5}
+.cover-img{border-radius:10px 10px 0 0;overflow:hidden;box-shadow:0 -10px 60px rgba(0,0,0,.3)}
+/* sections */
+section{padding:clamp(64px,9vw,120px) 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-text);margin-bottom:14px;display:flex;align-items:center;gap:14px}
+h2{font-size:clamp(36px,4.8vw,56px);margin-bottom:22px}
+h2 span{color:var(--blue);font-style:italic}
+.body p+p{margin-top:16px}
+.body p{color:var(--muted)}
+.body strong{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:10px;padding:24px}
+.card h3{font-size:24px;margin-bottom:8px}
+.card p{font-size:15px;color:var(--muted);line-height:1.6}
+.card .tag{font-size:12px;font-weight:700;color:var(--blue-text);margin-bottom:10px;letter-spacing:.06em;text-transform:uppercase}
+.alt{background:var(--gray)}
+.dark{background:var(--deep);color:var(--on-dark)}
+.dark .eyebrow{color:var(--blue-light)}.dark h2 span{color:var(--blue-light)}.dark .body p{color:var(--on-dark-muted)}.dark .body strong{color:var(--on-dark)}
+/* identity */
+.swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:36px}
+.sw{border-radius:4px;overflow:hidden;border:1px solid rgba(40,35,31,.12);background:var(--paper)}
+.sw i{display:block;height:96px}
+.sw div{padding:10px 12px;font-size:13px;line-height:1.4}
+.sw b{display:block;font-size:14px}
+.sw code{font-size:12px;color:var(--muted)}
+.sw small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.spec-type{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:28px}
+.spec-type .big{font-size:clamp(40px,5.6vw,68px);line-height:1;margin:10px 0 14px;color:var(--ink)}
+.spec-type.heavy .big{font-family:"Cormorant",Georgia,serif;font-weight:500}.spec-type.heavy .big em{color:var(--blue)}
+.spec-type.text .big{font-family:"Manrope",sans-serif;font-weight:600;letter-spacing:-.02em;font-size:clamp(30px,4vw,48px)}
+.spec-type p{font-size:15px;color:var(--muted)}
+.spec-type small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-text)}
+/* features */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.feature+.feature{margin-top:clamp(56px,8vw,104px)}
+.feature.flip{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.feature.flip .txt{order:2}
+.plate{border-radius:4px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(16,20,26,.55)}
+.feature h3{font-size:clamp(28px,3.2vw,38px);margin-bottom:14px}
+.feature .txt>p{color:var(--muted)}
+.feature ul{margin:18px 0 0;padding:0;list-style:none}
+.feature li{position:relative;padding-left:24px;color:var(--muted);font-size:16px}
+.feature li+li{margin-top:8px}
+.feature li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:6px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+/* browser */
+.browser{margin-top:40px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.chrome{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#3A332D}
+.chrome i{width:12px;height:12px;border-radius:50%;background:#5E544B}
+.chrome span{margin-left:14px;flex:1;max-width:420px;background:#28231F;border-radius:99px;padding:5px 14px;font-size:13px;color:var(--on-dark-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewport{height:min(70vh,720px);overflow-y:auto;overscroll-behavior:contain;background:var(--paper)}
+.viewport:focus-visible{outline:3px solid var(--blue-light);outline-offset:-3px}
+.hint{margin-top:14px;font-size:14px;color:var(--on-dark-muted)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
+.stat{border-top:2px solid var(--ink);padding-top:16px}
+.stat b{display:block;font-family:"Cormorant",Georgia,serif;font-weight:600;font-size:clamp(40px,4.6vw,56px);line-height:1;margin-bottom:8px}
+.stat span{font-size:14px;color:var(--muted);line-height:1.5;display:block}
+.honest{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.honest div{padding:18px 20px;border-left:3px solid var(--blue);background:var(--paper);border-radius:0 8px 8px 0;font-size:15px;color:var(--muted)}
+.honest b{color:var(--ink)}
+/* end */
+.end{text-align:center}
+.end h2{margin-inline:auto;max-width:16em}
+.end .eyebrow{justify-content:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:14px 26px;border-radius:2px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.primary{background:var(--blue);color:var(--on-dark)}.btn.primary:hover{background:#5A252B}
+.btn.ghost{border:1.5px solid var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--on-dark)}
+.contact-line{margin-top:22px;font-size:15px;color:var(--muted)}.contact-line a{color:inherit;text-underline-offset:3px}
+footer{padding:28px 0 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.bar a:focus-visible,.bar button:focus-visible,.dark a:focus-visible{outline-color:var(--blue-light)}
+@media (max-width:900px){.spec,.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+@media (max-width:760px){.feature,.feature.flip{grid-template-columns:1fr}.feature.flip .txt{order:0}.type,.honest{grid-template-columns:1fr}.live{display:none}}
+@media (max-width:480px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.spec{gap:16px}.mark>.hide-sm{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media (max-width:560px){.hide-sm{display:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><span class="wm">Luce <i>&amp;</i> Tavola</span><span class="hide-sm"><span class="en">· Case study</span><span class="pt">· Estudo de caso</span></span></a>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+    </div>
+    <a class="live" href="../index.html"><span class="en">View live site →</span><span class="pt">Ver o site →</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="cover">
+    <div class="wrap">
+      <p class="kicker"><span class="en">Case study · Website design &amp; development</span><span class="pt">Estudo de caso · Design e desenvolvimento de site</span></p>
+      <h1>Luce <span>&amp; Tavola</span></h1>
+      <p class="lead en">A premium website for an Italian restaurant in Charleston, South Carolina, built to make guests feel the room before they arrive, browse the menu like a printed carta, and request a table in under a minute, on any device.</p>
+      <p class="lead pt">Um site sofisticado para um restaurante italiano em Charleston, Carolina do Sul, feito para o cliente sentir o ambiente antes de chegar, navegar pelo cardápio como numa carta impressa e pedir uma mesa em menos de um minuto, em qualquer aparelho.</p>
+      <dl class="spec">
+        <div><dt><span class="en">Client</span><span class="pt">Cliente</span></dt><dd><span class="en">Fictional restaurant, portfolio concept</span><span class="pt">Restaurante fictício, projeto de portfólio</span></dd></div>
+        <div><dt><span class="en">Scope</span><span class="pt">Escopo</span></dt><dd><span class="en">Concept, visual identity, menu writing, photo direction, front-end development</span><span class="pt">Conceito, identidade visual, textos do cardápio, direção de fotos e desenvolvimento</span></dd></div>
+        <div><dt><span class="en">Built with</span><span class="pt">Tecnologia</span></dt><dd><span class="en">HTML, CSS and JavaScript, no frameworks</span><span class="pt">HTML, CSS e JavaScript, sem frameworks</span></dd></div>
+        <div><dt><span class="en">Audience</span><span class="pt">Público</span></dt><dd><span class="en">Couples, families and groups planning a special dinner</span><span class="pt">Casais, famílias e grupos planejando um jantar especial</span></dd></div>
+      </dl>
+      <div class="cover-img"><img src="images/cover.jpg" width="1920" height="1200" alt="The Luce &amp; Tavola homepage shown on a laptop and a phone"></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap narrow body">
+      <p class="eyebrow"><span class="en">The challenge</span><span class="pt">O desafio</span></p>
+      <h2 class="en">People choose a restaurant <span>with their eyes.</span></h2>
+      <h2 class="pt">As pessoas escolhem um restaurante <span>com os olhos.</span></h2>
+      <p class="en">Before booking, guests want to know three things: what the place feels like, what they will eat, and whether they can get a table tonight. Many restaurant websites answer none of them well: a PDF menu that is unreadable on a phone, a slideshow of generic photos and a phone number as the only way to book.</p>
+      <p class="pt">Antes de reservar, o cliente quer saber três coisas: como é o ambiente, o que vai comer e se consegue mesa hoje. Muitos sites de restaurante não respondem bem a nenhuma delas: um cardápio em PDF ilegível no celular, um carrossel de fotos genéricas e um telefone como única forma de reservar.</p>
+      <p class="en">The brief: an elegant, editorial site with a strong Italian identity that avoids every cliché (no flags, no cartoon chefs, no gold everywhere), a menu people actually enjoy browsing, a reservation flow that knows the opening hours, and content that stays <strong>honest</strong>: no invented awards, reviews, founder story or address.</p>
+      <p class="pt">O pedido: um site elegante, com cara de revista e identidade italiana forte, fugindo de todo clichê (nada de bandeiras, chefs de desenho animado ou dourado por toda parte), um cardápio que dá vontade de explorar, uma reserva que conhece os horários do restaurante e conteúdo <strong>honesto</strong>: sem prêmios, avaliações, história de fundador ou endereço inventados.</p>
+    </div>
+    <div class="wrap">
+      <div class="cols">
+        <div class="card"><p class="tag"><span class="en">Date night</span><span class="pt">Jantar a dois</span></p><h3><span class="en">“Is it the right place for tonight?”</span><span class="pt">“É o lugar certo para hoje?”</span></h3><p class="en">A full-screen photo, warm light and the evening's hours right in the first screen answer it before the visitor scrolls.</p><p class="pt">Uma foto em tela cheia, luz quente e o horário da noite já na primeira tela respondem isso antes de o visitante rolar a página.</p></div>
+        <div class="card"><p class="tag"><span class="en">The curious eater</span><span class="pt">Quem gosta de comer bem</span></p><h3><span class="en">“What's actually on the menu?”</span><span class="pt">“O que tem de verdade no cardápio?”</span></h3><p class="en">Five courses in tabs, a photo for every dish, prices on the card and a detail view with a wine pairing.</p><p class="pt">Cinco etapas em abas, uma foto para cada prato, preço no cartão e uma janela de detalhes com sugestão de vinho.</p></div>
+        <div class="card"><p class="tag"><span class="en">The organizer</span><span class="pt">Quem organiza</span></p><h3><span class="en">“Can we book for six on Friday?”</span><span class="pt">“Dá para reservar para seis na sexta?”</span></h3><p class="en">The reservation form offers only real times for the chosen day and explains what to do for larger parties.</p><p class="pt">O formulário de reserva oferece só horários reais para o dia escolhido e explica o que fazer para grupos maiores.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="narrow body">
+        <p class="eyebrow"><span class="en">Visual identity</span><span class="pt">Identidade visual</span></p>
+        <h2 class="en">Espresso, ivory <span>and a glass of red.</span></h2>
+        <h2 class="pt">Espresso, marfim <span>e uma taça de vinho tinto.</span></h2>
+        <p class="en">The palette comes from the table itself: dark espresso and deep olive for the evening bands, warm ivory like a linen tablecloth, burgundy for every action, and terracotta and antique gold kept to small accents so they never feel loud. Light terracotta text would be too faint on ivory, so labels use a deeper terracotta that passes WCAG AA, as does every other text pairing.</p>
+        <p class="pt">A paleta vem da própria mesa: espresso escuro e oliva profundo para as faixas de noite, marfim quente como uma toalha de linho, bordô para todas as ações, e terracota e dourado antigo só em pequenos detalhes, para nunca pesar. Texto em terracota claro ficaria fraco sobre o marfim, então os rótulos usam um terracota mais fundo que passa no padrão WCAG AA, assim como todas as outras combinações de texto.</p>
+      </div>
+      <div class="swatches">
+        <div class="sw"><i style="background:#28231F"></i><div><b>Espresso</b><code>#28231F</code></div></div>
+        <div class="sw"><i style="background:#343D2F"></i><div><b>Olive</b><code>#343D2F</code></div></div>
+        <div class="sw"><i style="background:#F5F0E7"></i><div><b>Ivory</b><code>#F5F0E7</code></div></div>
+        <div class="sw"><i style="background:#702F36"></i><div><b>Burgundy</b><code>#702F36</code><small><span class="en">Buttons, 8.6:1</span><span class="pt">Botões, 8,6:1</span></small></div></div>
+        <div class="sw"><i style="background:#AD7157"></i><div><b>Terracotta</b><code>#AD7157</code><small><span class="en">Text variant #8E4F38</span><span class="pt">Variante de texto #8E4F38</span></small></div></div>
+        <div class="sw"><i style="background:#B39A70"></i><div><b>Antique gold</b><code>#B39A70</code><small><span class="en">Small accents</span><span class="pt">Pequenos detalhes</span></small></div></div>
+      </div>
+      <div class="type">
+        <div class="spec-type heavy"><small><span class="en">Headlines</span><span class="pt">Títulos</span> · Cormorant Garamond</small><p class="big">Worth <em>Gathering</em></p><p class="en">A refined Garamond with a beautiful italic, used large like the title of a printed menu. The italic carries the brand's warmth.</p><p class="pt">Uma Garamond refinada com um itálico lindo, usada em tamanho grande como o título de um cardápio impresso. O itálico traz o calor da marca.</p></div>
+        <div class="spec-type text"><small><span class="en">Text &amp; interface</span><span class="pt">Texto e interface</span> · Manrope</small><p class="big">Reserve a Table</p><p class="en">A clean, modern sans for descriptions, labels and forms, so the elegance of the headlines never costs readability.</p><p class="pt">Uma fonte sem serifa limpa e moderna para descrições, rótulos e formulários, para a elegância dos títulos nunca custar legibilidade.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="narrow body" style="margin-bottom:clamp(40px,6vw,72px)">
+        <p class="eyebrow"><span class="en">Key features</span><span class="pt">Principais recursos</span></p>
+        <h2 class="en">Every course <span>leads to the table.</span></h2>
+        <h2 class="pt">Cada etapa <span>leva até a mesa.</span></h2>
+      </div>
+
+      <div class="feature">
+        <div class="txt">
+          <h3><span class="en">A menu you browse, not a PDF you download</span><span class="pt">Um cardápio para explorar, não um PDF para baixar</span></h3>
+          <p class="en">Antipasti, handmade pasta, main courses, dolci and drinks sit in five tabs. Each dish has a photo, a short description and its price; opening it shows the longer story and a wine pairing.</p>
+          <p class="pt">Entradas, massas artesanais, pratos principais, sobremesas e bebidas ficam em cinco abas. Cada prato tem foto, descrição curta e preço; ao abrir, aparecem a descrição completa e uma sugestão de vinho.</p>
+          <ul class="en"><li>The whole menu lives in one simple list, so changing a dish or a price takes seconds</li><li>Accessible tabs with arrow keys, Home and End, and a detail window that returns focus to the dish</li><li>“Reserve a Table” right inside the dish view</li></ul>
+          <ul class="pt"><li>O cardápio inteiro fica numa lista simples, então trocar um prato ou um preço leva segundos</li><li>Abas acessíveis com setas, Home e End, e uma janela de detalhes que devolve o foco ao prato</li><li>“Reserve a Table” dentro da própria janela do prato</li></ul>
+        </div>
+        <div class="plate"><img src="images/menu.jpg" width="1920" height="1200" loading="lazy" alt="The dish detail window for Tagliatelle al Ragù on a laptop, and the menu cards on a phone"></div>
+      </div>
+
+      <div class="feature flip">
+        <div class="txt">
+          <h3><span class="en">A reservation form that knows the restaurant</span><span class="pt">Uma reserva que conhece o restaurante</span></h3>
+          <p class="en">Times are generated from the opening hours of the chosen day, in 15-minute steps up to the last seating. The form explains every problem in plain words instead of just turning red.</p>
+          <p class="pt">Os horários são gerados a partir do funcionamento do dia escolhido, de 15 em 15 minutos até o último horário de entrada. O formulário explica cada problema em palavras simples em vez de só ficar vermelho.</p>
+          <ul class="en"><li>Mondays are blocked with a clear message, and same-day times disappear once they have passed</li><li>A guest stepper up to 8, with a friendly note for larger parties</li><li>An honest summary at the end: it says plainly that nothing was booked or sent</li></ul>
+          <ul class="pt"><li>Segundas-feiras são bloqueadas com uma mensagem clara, e horários do dia que já passaram somem</li><li>Seletor de pessoas até 8, com um aviso gentil para grupos maiores</li><li>Um resumo honesto no final: diz claramente que nada foi reservado nem enviado</li></ul>
+        </div>
+        <div class="plate"><img src="images/reservations.jpg" width="1920" height="1200" loading="lazy" alt="The reservation form with a closed-on-Mondays message and other errors on a laptop, and the demo confirmation summary on a phone"></div>
+      </div>
+
+      <div class="feature">
+        <div class="txt">
+          <h3><span class="en">Atmosphere, without repeating itself</span><span class="pt">Atmosfera, sem se repetir</span></h3>
+          <p class="en">Forty openly licensed photos, each used only once, carry the mood. Every section has its own layout: an editorial split, an asymmetric collage, three large alternating spreads for the chef's specialties and a mosaic gallery.</p>
+          <p class="pt">Quarenta fotos de licença livre, cada uma usada uma única vez, criam o clima. Cada seção tem um layout próprio: texto e imagem lado a lado, uma colagem assimétrica, três grandes destaques alternados para os pratos do chef e uma galeria em mosaico.</p>
+          <ul class="en"><li>A gallery viewer with arrows, keyboard and swipe, and a caption for every photo</li><li>Subtle motion: a slow zoom on the hero and soft reveals, turned off for visitors who prefer less animation</li><li>No flags, no cartoon graphics, gold only as a detail</li></ul>
+          <ul class="pt"><li>Visualizador da galeria com setas, teclado e gesto de deslizar, e legenda em cada foto</li><li>Movimento sutil: um zoom lento na abertura e entradas suaves, desligados para quem prefere menos animação</li><li>Sem bandeiras, sem desenhos caricatos, dourado só como detalhe</li></ul>
+        </div>
+        <div class="plate"><img src="images/gallery.jpg" width="1920" height="1200" loading="lazy" alt="The gallery mosaic on a laptop, and the full-screen photo viewer on a phone"></div>
+      </div>
+
+      <div class="feature flip">
+        <div class="txt">
+          <h3><span class="en">Designed for phones, not squeezed onto them</span><span class="pt">Desenhado para o celular, não espremido nele</span></h3>
+          <p class="en">Most people look up a restaurant on their phone, often on the way out. The mobile layout was designed section by section.</p>
+          <p class="pt">A maioria das pessoas procura restaurante pelo celular, muitas vezes já saindo de casa. O layout de celular foi desenhado seção por seção.</p>
+          <ul class="en"><li>A full-screen menu in the brand's espresso, which closes with Escape and keeps keyboard focus inside</li><li>Menu tabs that scroll sideways, and dish details that fill the screen</li><li>Every tap target is at least 44px, and no screen from 360px up scrolls sideways</li></ul>
+          <ul class="pt"><li>Menu em tela cheia no espresso da marca, que fecha com Esc e mantém o foco do teclado dentro dele</li><li>Abas do cardápio que deslizam para o lado, e detalhes do prato que ocupam a tela</li><li>Toda área de toque tem pelo menos 44px, e nenhuma tela a partir de 360px rola para o lado</li></ul>
+        </div>
+        <div class="plate"><img src="images/mobile.jpg" width="1920" height="1200" loading="lazy" alt="Four phone screens: the homepage, the open menu, a dish detail and an open FAQ answer"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="narrow body">
+        <p class="eyebrow"><span class="en">The whole page</span><span class="pt">A página inteira</span></p>
+        <h2 class="en">From the first glass <span>to the reservation.</span></h2>
+        <h2 class="pt">Da primeira taça <span>à reserva.</span></h2>
+        <p class="en">Header, hero, the experience, menu, our story, chef's specialties, gallery, reservations, FAQ, contact with hours, and footer. Dark and light bands alternate like courses, and no two sections share the same layout.</p>
+        <p class="pt">Cabeçalho, abertura, a experiência, cardápio, nossa história, pratos do chef, galeria, reservas, perguntas frequentes, contato com horários e rodapé. Faixas escuras e claras se alternam como etapas de um jantar, e nenhuma seção repete o layout de outra.</p>
+      </div>
+      <div class="browser">
+        <div class="chrome"><i></i><i></i><i></i><span>luce-and-tavola · demo</span></div>
+        <div class="viewport" tabindex="0" aria-label="Full-page screenshot of the website, scrollable">
+          <img src="images/full-page.jpg" width="1200" height="10703" loading="lazy" alt="The complete Luce &amp; Tavola homepage from top to bottom">
+        </div>
+      </div>
+      <p class="hint"><span class="en">Scroll inside the window to see the full page.</span><span class="pt">Role dentro da janela para ver a página inteira.</span></p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="narrow body">
+        <p class="eyebrow"><span class="en">Behind the scenes</span><span class="pt">Nos bastidores</span></p>
+        <h2 class="en">Every control tested, <span>not just looked at.</span></h2>
+        <h2 class="pt">Cada controle testado, <span>não só olhado.</span></h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>0</b><span class="en">frameworks or libraries: plain HTML, CSS and JavaScript, with fonts hosted on the site itself</span><span class="pt">frameworks ou bibliotecas: HTML, CSS e JavaScript puros, com as fontes hospedadas no próprio site</span></div>
+        <div class="stat"><b>93</b><span class="en">automated checks in a real browser: every tab, dialog, photo, form rule and screen width, run with a frozen clock to test “today” and “after closing”</span><span class="pt">verificações automáticas num navegador real: cada aba, janela, foto, regra do formulário e largura de tela, com o relógio congelado para testar “hoje” e “depois do fechamento”</span></div>
+        <div class="stat"><b>AA</b><span class="en">color contrast on every text pairing, plus full keyboard and screen-reader support</span><span class="pt">de contraste em todos os textos, além de suporte completo a teclado e leitor de tela</span></div>
+        <div class="stat"><b>40</b><span class="en">openly licensed photos, each used once, in two WebP sizes and all credited</span><span class="pt">fotos de licença livre, cada uma usada uma vez, em dois tamanhos WebP e todas com crédito</span></div>
+      </div>
+      <div class="honest">
+        <div class="en"><b>Honest by design.</b> The restaurant is fictional. The phone number comes from the 555-01XX range reserved for fiction, the email uses a reserved example domain, and the menu, prices and hours are marked as samples. None of the contact details are linked.</div>
+        <div class="pt"><b>Honesto por princípio.</b> O restaurante é fictício. O telefone é da faixa 555-01XX, reservada para ficção, o e-mail usa um domínio de exemplo, e cardápio, preços e horários estão marcados como exemplos. Nenhum contato tem link.</div>
+        <div class="en"><b>No fake proof.</b> No invented awards, reviews, founder or history, no map of a place that doesn't exist, and the reservation form never pretends to book anything.</div>
+        <div class="pt"><b>Sem provas falsas.</b> Sem prêmios, avaliações, fundador ou história inventados, sem mapa de um lugar que não existe, e o formulário de reserva nunca finge reservar nada.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <p class="eyebrow"><span class="en">See it working</span><span class="pt">Veja funcionando</span></p>
+      <h2 class="en">Take a seat <span>and click around.</span></h2>
+      <h2 class="pt">Sente-se <span>e explore.</span></h2>
+      <div class="btns">
+        <a class="btn primary" href="../index.html"><span class="en">Open the live site</span><span class="pt">Abrir o site</span></a>
+        <a class="btn ghost" href="mailto:cristiano1997-11@hotmail.com?subject=Website%20for%20my%20business"><span class="en">Email me about a website</span><span class="pt">Fale comigo sobre um site</span></a>
+      </div>
+      <p class="contact-line"><span class="en">Want a site like this for your restaurant or business?</span><span class="pt">Quer um site assim para o seu restaurante ou negócio?</span> <a href="mailto:cristiano1997-11@hotmail.com">cristiano1997-11@hotmail.com</a> · <a href="https://crisfarrossi.github.io/">crisfarrossi.github.io</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="en">Luce &amp; Tavola is a fictional restaurant created for a portfolio demonstration by Cristiano Rossi.</span>
+    <span class="pt">Luce &amp; Tavola é um restaurante fictício criado para demonstração de portfólio por Cristiano Rossi.</span>
+    <span class="en">Photos: openly licensed images from Wikimedia Commons (CC0, CC BY, CC BY-SA), <a href="../credits.html">credited on the live site</a>. Fonts: Cormorant Garamond and Manrope (SIL OFL).</span>
+    <span class="pt">Fotos: imagens de licença livre do Wikimedia Commons (CC0, CC BY, CC BY-SA), <a href="../credits.html">com créditos no site</a>. Fontes: Cormorant Garamond e Manrope (SIL OFL).</span>
+  </div>
+</footer>
+
+<script>
+{
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll("[data-lang]");
+  const titles = { en: "Luce & Tavola · Case Study", pt: "Luce & Tavola · Estudo de caso" };
+  function setLang(lang) {
+    root.lang = lang;
+    document.title = titles[lang];
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("case-lang", lang); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem("case-lang"); } catch (e) {}
+  const guess = (navigator.language || "en").toLowerCase().startsWith("pt") ? "pt" : "en";
+  setLang(saved === "en" || saved === "pt" ? saved : guess);
+  buttons.forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+}
+</script>
+</body>
+</html>

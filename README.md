@@ -9,6 +9,7 @@ Live: https://crisfarrossi.github.io/luce-and-tavola/
 - `js/config.js`: opening hours, reservation rules (slot length, last seating, max party size, booking window) and contact placeholders
 - `js/main.js`: all interactions; `css/styles.css`; `fonts/` (Cormorant Garamond, Manrope, SIL OFL); `images/` (WebP)
 - `about-this-project.html`: designer page with contact details
+- `case-study/index.html`: bilingual (EN/PT) case study with mockups generated from real screenshots
 - `credits.html`: photo credits and licenses (CC0, CC BY, CC BY-SA) and font licenses
 
 ## Run locally
