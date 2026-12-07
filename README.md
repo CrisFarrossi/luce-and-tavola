@@ -2,7 +2,7 @@
 
 Single-page website for a **fictional** Italian restaurant in Charleston, SC. Static HTML/CSS/JS with no build step and no dependencies.
 
-Live: https://crisfarrossi.github.io/luce-and-tavola/
+Live: https://crisfarrossi.com.br/luce-and-tavola/
 
 - `index.html`: the site (hero, introduction, interactive menu with dish details, our story, chef's specialties, gallery with lightbox, reservation request form, FAQ, contact and hours, footer)
 - `js/menu-data.js`: **the whole menu** (courses, dishes, descriptions, pairings, prices, photos). Edit this one file to change the menu.
